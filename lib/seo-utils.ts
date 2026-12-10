@@ -165,8 +165,19 @@ export function combineSchemas(...schemas: unknown[]) {
  * @param baseUrl - Base URL for the site (default: https://momin-mohasin.me)
  * @returns Metadata object for Next.js
  */
+/**
+ * URL-safe anchor id for a project card, e.g. "m Chat" -> "m-chat".
+ * The /projects cards use it as their DOM id, so /projects#<slug> links work.
+ */
+export function projectSlug(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 export function generateProjectMetadata(project: Project, baseUrl: string = 'https://momin-mohasin.me') {
-  const projectUrl = `${baseUrl}/projects#${project.name.toLowerCase().replace(/\s+/g, '-')}`;
+  const projectUrl = `${baseUrl}/projects#${projectSlug(project.name)}`;
   const projectImage = project.image || '/og-momin.png';
   
   // Create a concise description if not provided

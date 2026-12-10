@@ -12,11 +12,9 @@ import { motion, Variants } from "motion/react";
 import { Button } from "@/components/ui/button";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { InlineTabs } from "@/components/ui/InlineTab";
-import { useState } from "react";
-import { portfolioData } from "@/lib/portfolio-data";
-import Image from "next/image";
-import { Badge } from "@/components/ui/badge";
-import { generateProjectMetadata } from "@/lib/seo-utils";
+import { useEffect, useRef, useState } from "react";
+import { generateProjectMetadata, projectSlug } from "@/lib/seo-utils";
+import { cn } from "@/lib/utils";
 
 const container: Variants = {
   hidden: { opacity: 0 },
@@ -327,6 +325,34 @@ export const companyProjects: CompanyProject[] = [
 
 const projects = [
   {
+    name: "RupeeFlow",
+    category: "personal",
+    description:
+      "RupeeFlow is a privacy-first personal finance app for planning monthly income, tracking where every rupee goes, and keeping all financial data on the user's own device.",
+    purpose:
+      "Give people a clear monthly view of their money without handing their financial data to a server.",
+    keyFeatures: [
+      "Dashboard with a month-at-a-glance overview",
+      "Transaction tracking for income and expenses",
+      "Monthly budget planning",
+      "Spending reports",
+      "Local-first storage: data never leaves the device",
+      "Installable PWA with offline support",
+    ],
+    technologies: [
+      "Next.js",
+      "React.js",
+      "TypeScript",
+      "IndexedDB",
+      "PWA",
+      "Service Workers",
+      "Zod",
+    ],
+    status: "completed",
+    type: "web",
+    link: "https://rupees-flow.vercel.app/",
+  },
+  {
     name: "m Chat",
     category: "personal",
     description:
@@ -527,159 +553,202 @@ const projects = [
 ];
 
 const MotionCard = motion(Card);
-type ProjectTab = "experience" | "company" | "personal";
+type ProjectTab = "company" | "personal";
+
+const DEFAULT_TAB: ProjectTab = "company";
+const isProjectTab = (value: string | null): value is ProjectTab =>
+  value === "company" || value === "personal";
+
+// Which tab holds each card, so /projects#<slug> can open the right one.
+const tabBySlug = new Map<string, ProjectTab>();
+companyProjects.forEach((p) => tabBySlug.set(projectSlug(p.name), "company"));
+projects.forEach((p) => tabBySlug.set(projectSlug(p.name), "personal"));
+
+const coverGradients = [
+  "from-primary/15 via-muted/40 to-card",
+  "from-muted via-muted/40 to-card",
+  "from-primary/10 via-muted/30 to-card",
+  "from-muted/80 via-muted/30 to-card",
+  "from-primary/20 via-muted/40 to-card",
+];
+
+function ProjectCover({
+  name,
+  index,
+  meta,
+}: {
+  name: string;
+  index: number;
+  meta: string;
+}) {
+  const initials = name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase();
+
+  return (
+    <div
+      className={cn(
+        "relative -mt-6 h-24 overflow-hidden border-b border-border/60 bg-gradient-to-br",
+        coverGradients[index % coverGradients.length]
+      )}
+    >
+      <div className="surface-grid absolute inset-0 opacity-20" />
+      <div className="absolute -right-10 -top-12 size-32 rounded-full bg-background/30 blur-2xl" />
+      <div className="relative flex h-full items-end justify-between p-5">
+        <div>
+          <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-foreground/55">
+            {meta}
+          </p>
+          <p className="font-display mt-1 text-2xl font-semibold tracking-tight text-foreground/85">
+            {initials}
+          </p>
+        </div>
+        <span className="font-mono text-[10px] tracking-widest text-foreground/40">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Generates metadata for a project for SEO purposes
  * This function creates unique metadata for each project that can be used
  * for social sharing, search engine optimization, and structured data
  */
-function getProjectMetadata(project: any) {
+function getProjectMetadata(
+  project: Pick<BaseProject, "name" | "description" | "technologies">
+) {
   return generateProjectMetadata({
     name: project.name,
     description: project.description,
     technologies: project.technologies,
-    image: project.image,
-    url: `/projects#${project.name.toLowerCase().replace(/\s+/g, '-')}`
+    url: `/projects#${project.name.toLowerCase().replace(/\s+/g, "-")}`,
   });
 }
-interface ProjectsProps {
-  /** Company name -> dynamically computed tenure (e.g. "1 yr 1 mo"), from a Server Component. */
-  experienceDurations?: Record<string, string>;
-}
-
-const Projects = ({ experienceDurations = {} }: ProjectsProps) => {
-  const [activeTab, setActiveTab] = useState<ProjectTab>("company");
+const Projects = () => {
+  const [activeTab, setActiveTab] = useState<ProjectTab>(DEFAULT_TAB);
+  // Card to scroll to once its (currently hidden) tab panel is shown.
+  const pendingScroll = useRef<string | null>(null);
 
   const tabs: { title: string; value: ProjectTab }[] = [
-    { title: "Experience", value: "experience" },
     { title: "Company & Clients", value: "company" },
     { title: "Personal", value: "personal" },
   ];
 
+  // The URL is the source of truth on load and on hash changes:
+  //   /projects?tab=personal  -> Personal tab
+  //   /projects#rupeeflow     -> the tab holding that card, scrolled into view
+  // Read after hydration (not during render) so the server HTML, which
+  // always shows the default tab, matches the first client render.
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const hashTab = hash ? tabBySlug.get(hash) : undefined;
+      const param = new URLSearchParams(window.location.search).get("tab");
+
+      if (hashTab) {
+        const card = document.getElementById(hash);
+        if (card && !card.closest("[hidden]")) {
+          card.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          pendingScroll.current = hash;
+          setActiveTab(hashTab);
+        }
+      } else if (isProjectTab(param)) {
+        setActiveTab(param);
+      }
+    };
+
+    syncFromUrl();
+    window.addEventListener("hashchange", syncFromUrl);
+    return () => window.removeEventListener("hashchange", syncFromUrl);
+  }, []);
+
+  // After a tab switch triggered by a #hash, scroll to the now-visible card.
+  useEffect(() => {
+    const id = pendingScroll.current;
+    if (!id) return;
+    pendingScroll.current = null;
+    document
+      .getElementById(id)
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [activeTab]);
+
+  const changeTab = (tab: ProjectTab) => {
+    setActiveTab(tab);
+    const url = new URL(window.location.href);
+    if (tab === DEFAULT_TAB) url.searchParams.delete("tab");
+    else url.searchParams.set("tab", tab);
+    url.hash = "";
+    window.history.replaceState(null, "", url);
+  };
+
   return (
     <>
-      <section className="w-full mt-6">
+      <section className="relative mt-6 w-full overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-96 overflow-hidden">
+          <div className="bg-blueprint mask-fade absolute inset-0 opacity-40" />
+          <div className="absolute left-1/2 top-0 h-64 w-[40rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[110px]" />
+        </div>
+
         <motion.div
           variants={container}
           initial="hidden"
           animate="visible"
-          className="mx-auto max-w-6xl px-4 md:px-6 py-8 md:py-14"
+          className="relative mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-14"
         >
-          <div className="text-center mb-10">
-            <motion.h1
-              key={activeTab}
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3"
-            >
-              {activeTab === "experience" ? "Experience" : "Projects"}
-            </motion.h1>
-            <p className="text-muted-foreground text-sm md:text-base max-w-xl mx-auto">
-              {activeTab === "experience"
-                ? "Where I've worked and what I've built along the way."
-                : "A mix of client, company, and personal engineering work."}
+          <div className="mb-10 text-center">
+            <p className="mb-4 font-mono text-[11px] font-medium uppercase tracking-[0.24em] text-primary">
+              Selected Work
+            </p>
+            <h1 className="font-display mb-3 text-balance text-3xl font-bold tracking-[-0.03em] md:text-4xl lg:text-5xl">
+              Projects
+            </h1>
+            <p className="mx-auto max-w-xl text-sm text-muted-foreground md:text-base">
+              A mix of client, company, and personal engineering work.
             </p>
           </div>
           <div className="w-full justify-center items-center">
             <InlineTabs
               tabs={tabs}
               activeTab={activeTab}
-              onChange={setActiveTab}
+              onChange={changeTab}
             />
 
-            {activeTab === "experience" && (
-              <div className="mt-10">
-                <div className="flex flex-col gap-5">
-                  {portfolioData.experience.map((exp) => (
-                    <Card
-                      key={exp.company}
-                      className="rounded-2xl border-border/60 hover:border-primary/30"
-                    >
-                      <CardHeader className="flex gap-4">
-                        <Image
-                          src={exp.logo}
-                          alt={`${exp.company} logo`}
-                          width={52}
-                          height={52}
-                          className="rounded-lg object-cover ring-1 ring-border"
-                        />
-
-                        <div className="flex flex-col">
-                          <CardTitle className="font-semibold text-lg">
-                            {exp.role}
-                          </CardTitle>
-
-                          <CardDescription className="text-sm flex flex-wrap items-center gap-1.5">
-                            <span>{exp.company} · {exp.period}</span>
-                            {experienceDurations[exp.company] && (
-                              <span className="text-xs font-medium px-2 py-0.5 rounded-md bg-primary/10 text-primary">
-                                {experienceDurations[exp.company]}
-                                {!exp.endDate && " so far"}
-                              </span>
-                            )}
-                          </CardDescription>
-
-                          <CardDescription className="text-xs text-muted-foreground/70 mt-0.5">
-                            {exp.location}
-                          </CardDescription>
-                        </div>
-                      </CardHeader>
-
-                      <CardContent>
-                        <CardDescription className="mb-3 text-wrap leading-relaxed">
-                          {exp.description}
-                        </CardDescription>
-                        {exp.highlights && (
-                          <ul className="space-y-1.5 text-sm mb-4 text-muted-foreground">
-                            {exp.highlights.map((highlight, index) => (
-                              <li key={index} className="flex gap-2">
-                                <span className="text-primary mt-1.5 size-1 rounded-full bg-primary shrink-0" />
-                                <span>{highlight}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                        <CardFooter className="flex flex-wrap gap-1.5 mt-2 px-0">
-                          {exp.techs.map((tech) => (
-                            <Badge
-                              key={tech}
-                              variant="secondary"
-                              className="px-2.5 py-1 text-xs font-medium bg-muted/60"
-                            >
-                              {tech}
-                            </Badge>
-                          ))}
-                        </CardFooter>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {activeTab === "company" && (
-              <div className="mt-10">
+            {/* Both panels stay in the HTML so crawlers see every project and
+                /projects#<slug> anchors exist; the inactive one is hidden. */}
+            <div className="mt-10" hidden={activeTab !== "company"}>
                 {companyProjects.length > 0 ? (
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    {companyProjects.map((project) => {
+                    {companyProjects.map((project, index) => {
                       const metadata = getProjectMetadata(project);
                       return (
                         <MotionCard
                           key={project.name}
+                          id={projectSlug(project.name)}
                           initial={{ opacity: 0, y: 16 }}
                           animate={{ opacity: 1, y: 0 }}
                           transition={{ duration: 0.4 }}
                           whileHover={{ y: -4 }}
-                          className="rounded-2xl border-border/60 hover:border-primary/30 flex flex-col transition-colors duration-300"
+                          className="group flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border-border/60 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_28px_80px_-55px_var(--primary)]"
                           data-project-name={project.name}
                           data-project-title={metadata.title}
                           data-project-description={metadata.description}
                         >
+                        <ProjectCover
+                          name={project.name}
+                          index={index}
+                          meta={project.company ?? project.role ?? "Client work"}
+                        />
+
                         {/* ---------- Header ---------- */}
                         <CardHeader>
-                          <CardTitle className="text-base font-semibold">
+                          <CardTitle className="font-display text-base font-semibold transition-colors group-hover:text-primary">
                             {project.name}
                           </CardTitle>
 
@@ -780,7 +849,7 @@ const Projects = ({ experienceDurations = {} }: ProjectsProps) => {
 
                           {/* Impact */}
                           {project.impact && (
-                            <div className="text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/5 rounded-lg border-l-2 border-emerald-500/40 pl-2.5 py-2">
+                            <div className="text-xs text-foreground bg-muted/50 rounded-lg border-l-2 border-foreground/40 pl-2.5 py-2">
                               {project.impact}
                             </div>
                           )}
@@ -813,13 +882,11 @@ const Projects = ({ experienceDurations = {} }: ProjectsProps) => {
                     No company projects available at the moment.
                   </div>
                 )}
-              </div>
-            )}
+            </div>
 
-            {activeTab === "personal" && (
-              <div className="mt-10">
+            <div className="mt-10" hidden={activeTab !== "personal"}>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                  {projects.map((project) => {
+                  {projects.map((project, index) => {
                     const metadata = getProjectMetadata(project);
                     return (
                       <MotionCard
@@ -828,13 +895,19 @@ const Projects = ({ experienceDurations = {} }: ProjectsProps) => {
                         transition={{ duration: 0.4 }}
                         whileHover={{ y: -4 }}
                         key={project.name}
-                        className="rounded-2xl border-border/60 hover:border-primary/30 flex flex-col transition-colors duration-300"
+                        id={projectSlug(project.name)}
+                        className="group flex scroll-mt-28 flex-col overflow-hidden rounded-2xl border-border/60 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_28px_80px_-55px_var(--primary)]"
                         data-project-name={project.name}
                         data-project-title={metadata.title}
                         data-project-description={metadata.description}
                       >
+                      <ProjectCover
+                        name={project.name}
+                        index={index}
+                        meta={project.type ?? "Personal project"}
+                      />
                       <CardHeader>
-                        <CardTitle className="text-base font-semibold">
+                        <CardTitle className="font-display text-base font-semibold transition-colors group-hover:text-primary">
                           {project.name}
                         </CardTitle>
 
@@ -874,8 +947,7 @@ const Projects = ({ experienceDurations = {} }: ProjectsProps) => {
                     );
                   })}
                 </div>
-              </div>
-            )}
+            </div>
           </div>
         </motion.div>
       </section>

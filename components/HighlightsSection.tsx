@@ -26,22 +26,26 @@ export function HighlightsSection() {
             transition={{ duration: 0.5, delay: index * 0.08, ease: "easeOut" }}
             viewport={{ once: true, margin: "-80px" }}
             whileHover={{ y: -4 }}
-            className="group relative rounded-2xl border border-border/60 bg-card p-6 md:p-7 transition-colors duration-300 hover:border-primary/30"
+            className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_24px_70px_-42px_var(--primary)] md:p-7"
           >
-            {/* Corner bracket accent, revealed on hover */}
-            <span className="absolute top-4 right-4 w-3 h-3 border-t border-r border-transparent group-hover:border-primary/50 transition-colors duration-300" />
+            <div className="pointer-events-none absolute -right-12 -top-12 size-32 rounded-full bg-primary/[0.08] blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-            <div className="flex items-center justify-between mb-6">
-              <span className="text-xs font-mono text-muted-foreground/70 tracking-widest">
+            {/* Corner bracket accent, revealed on hover */}
+            <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-transparent transition-colors duration-300 group-hover:border-primary/50" />
+
+            <div className="mb-6 flex items-center justify-between">
+              <span className="font-mono text-xs tracking-widest text-muted-foreground/70 transition-colors group-hover:text-primary">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <IconComponent className={`w-5 h-5 ${highlight.color}`} />
+              <span className="flex size-9 items-center justify-center rounded-xl border border-border/70 bg-muted/40 text-primary transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/10">
+                <IconComponent className={`h-4 w-4 ${highlight.color}`} />
+              </span>
             </div>
 
-            <h3 className="text-lg font-semibold mb-2.5 text-foreground">
+            <h3 className="font-display mb-2.5 text-lg font-semibold text-foreground transition-colors group-hover:text-primary">
               {highlight.title}
             </h3>
-            <p className="text-muted-foreground leading-relaxed text-sm">
+            <p className="text-sm leading-relaxed text-muted-foreground">
               {highlight.description}
             </p>
           </motion.div>

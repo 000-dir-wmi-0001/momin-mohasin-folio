@@ -223,7 +223,7 @@ export default function Contact() {
             <div
               className={`mt-5 rounded-lg border px-3.5 py-2.5 text-sm ${
                 status === 'success'
-                  ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400'
+                  ? 'border-foreground/30 bg-muted/50 text-foreground'
                   : status === 'error'
                   ? 'border-destructive/30 bg-destructive/5 text-destructive'
                   : 'border-border text-muted-foreground'

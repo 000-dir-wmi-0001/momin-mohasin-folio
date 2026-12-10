@@ -28,6 +28,10 @@ export const SkillsShowcase = ({
   skillCategories,
   title = "",
 }: SkillsShowcaseProps) => {
+  const allSkills = Array.from(
+    new Set(Object.values(skillCategories).flatMap((category) => category.skills))
+  );
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
@@ -47,7 +51,24 @@ export const SkillsShowcase = ({
         </motion.h3>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
+      {allSkills.length > 0 && (
+        <div className="mask-fade-x relative overflow-hidden rounded-2xl border border-border/60 bg-card/50 py-3">
+          <div className="animate-marquee flex w-max items-center gap-2 motion-reduce:animate-none">
+            {[...allSkills, ...allSkills].map((skill, index) => (
+              <span
+                key={`${skill}-${index}`}
+                aria-hidden={index >= allSkills.length}
+                className="flex items-center gap-2 whitespace-nowrap rounded-full border border-border/60 bg-background/60 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-muted-foreground"
+              >
+                <span className="size-1 rounded-full bg-primary/70" />
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
         {Object.entries(skillCategories).map(
           ([category, categoryData], categoryIndex) => {
             const IconComponent =
@@ -61,23 +82,25 @@ export const SkillsShowcase = ({
                 transition={{ duration: 0.4, delay: (categoryIndex % 3) * 0.06 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -4 }}
-                className="group relative rounded-2xl border border-border/60 bg-card p-6 md:p-7 transition-colors duration-300 hover:border-primary/30"
+                className="group relative overflow-hidden rounded-2xl border border-border/60 bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_24px_70px_-42px_var(--primary)] md:p-7"
               >
+                <div className="pointer-events-none absolute -right-14 -top-14 size-36 rounded-full bg-primary/[0.07] blur-2xl opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
                 {/* Corner bracket accent, revealed on hover */}
-                <span className="absolute top-4 right-4 w-3 h-3 border-t border-r border-transparent group-hover:border-primary/50 transition-colors duration-300" />
+                <span className="absolute right-4 top-4 h-3 w-3 border-r border-t border-transparent transition-colors duration-300 group-hover:border-primary/50" />
 
                 {/* Category Header */}
-                <div className="flex items-center gap-3.5 mb-5">
-                  <div className="p-2.5 rounded-lg bg-muted/60 transition-colors duration-300 group-hover:bg-primary/10">
+                <div className="mb-5 flex items-center gap-3.5">
+                  <div className="rounded-xl border border-border/70 bg-muted/50 p-2.5 text-primary transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/10">
                     <IconComponent
-                      className={`w-5 h-5 ${categoryData.color}`}
+                      className={`h-5 w-5 ${categoryData.color}`}
                     />
                   </div>
                   <div>
-                    <h3 className="text-base font-semibold text-foreground">
+                    <h3 className="font-display text-base font-semibold text-foreground transition-colors group-hover:text-primary">
                       {category}
                     </h3>
-                    <p className="text-xs font-mono text-muted-foreground">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
                       {categoryData.skills.length} technologies
                     </p>
                   </div>
@@ -89,7 +112,7 @@ export const SkillsShowcase = ({
                     <Badge
                       key={skill}
                       variant="secondary"
-                      className="px-2.5 py-1 text-xs font-medium bg-muted/60 hover:bg-primary/10 hover:text-primary border border-transparent hover:border-primary/30 transition-colors duration-200"
+                      className="border border-transparent bg-muted/60 px-2.5 py-1 text-xs font-medium transition-colors duration-200 hover:border-primary/30 hover:bg-primary/10 hover:text-primary"
                     >
                       {skill}
                     </Badge>

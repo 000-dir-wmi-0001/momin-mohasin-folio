@@ -11,24 +11,24 @@ const statusConfig: Record<
   completed: {
     label: "Completed",
     className:
-      "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-emerald-500/20",
+      "bg-foreground/10 text-foreground ring-foreground/20",
   },
   published: {
     label: "Published",
     className:
-      "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 ring-emerald-500/20",
+      "bg-foreground/10 text-foreground ring-foreground/20",
   },
   inprogress: {
     label: "In Progress",
     className:
-      "bg-amber-500/10 text-amber-600 dark:text-amber-400 ring-amber-500/30",
+      "bg-muted text-muted-foreground ring-border",
   },
 };
 
 const fallbackConfig = {
   label: "Unknown",
   className:
-    "bg-gray-500/10 text-gray-600 dark:text-gray-400 ring-gray-500/20",
+    "bg-neutral-500/10 text-neutral-600 dark:text-neutral-400 ring-neutral-500/20",
 };
 
 const StatusBadge: React.FC<StatusBadgeProps> = ({ status }) => {

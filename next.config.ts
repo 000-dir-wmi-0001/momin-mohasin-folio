@@ -33,17 +33,18 @@ const nextConfig: NextConfig = {
     optimizeCss: true,
   },
 
+  // AI tools look for /llms.txt (the llmstxt.org convention); serve the
+  // existing public/llm.txt there too so there's only one file to maintain.
+  async rewrites() {
+    return [{ source: "/llms.txt", destination: "/llm.txt" }];
+  },
+
   async headers() {
+    // No Cache-Control rule for /_next/static: Next.js already serves its
+    // content-hashed production assets as immutable, and forcing it here also
+    // applies in `next dev`, where chunk URLs are stable — the browser then
+    // keeps running stale JS and every edit causes a hydration mismatch.
     return [
-      {
-        source: "/_next/static/(.*)",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
       {
         source: "/:path*.(jpg|jpeg|png|webp|avif|svg|ico)",
         headers: [

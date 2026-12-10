@@ -7,14 +7,12 @@
  * - "url": Canonical URL for the project
  */
 
-import { Briefcase, Rocket, Building2, Code, Database, Shield, Wrench, Layers } from "lucide-react";
-
 export const portfolioData = {
   personal: {
     name: "Momin Mohasin",
-    title: "AI & Full Stack Software Engineer",
+    title: "Senior Software Engineer",
     tagline: "Building AI-Powered Full-Stack Applications",
-    description: "AI & Full Stack Software Engineer building scalable production applications and AI/LLM-powered features with React, Next.js, NestJS, FastAPI, and modern cloud infrastructure",
+    description: "Senior Software Engineer building scalable production applications and AI/LLM-powered features with React, Next.js, NestJS, FastAPI, and modern cloud infrastructure",
     detailedDescription: "I build scalable production applications using React.js, Next.js, TypeScript, Node.js, NestJS, and FastAPI, with hands-on experience integrating AI/LLM-powered features using RAG, LangChain, and vector search. Currently working at Brilliantech Software Pvt Ltd, focused on secure APIs, cloud deployments, and reliable software delivery.",
     avatar: "/momin.jpg",
     resumeUrl: "/resume.pdf"
@@ -23,23 +21,23 @@ export const portfolioData = {
   stats: {
     experience: {
       label: "Years Experience",
-      value: "3+",
+      value: "4.5+",
       icon: "Briefcase",
-      color: "text-blue-500",
+      color: "text-foreground",
       description: "Professional development experience"
     },
     projects: {
       label: "Projects Completed",
       value: "18+",
       icon: "Rocket",
-      color: "text-green-500",
+      color: "text-foreground",
       description: "Delivered scalable solutions"
     },
     companies: {
       label: "Companies Worked",
-      value: "2",
+      value: "3",
       icon: "Building2",
-      color: "text-purple-500",
+      color: "text-foreground",
       description: "Leading tech companies"
     }
   },
@@ -49,26 +47,26 @@ export const portfolioData = {
       title: "Full-Stack & AI Expertise",
       description: "React, Next.js, NestJS, FastAPI, Django & LLM integration",
       icon: "Code",
-      color: "text-blue-500"
+      color: "text-foreground"
     },
     methodology: {
       title: "Agile Development",
       description: "Scrum, CI/CD, Docker, Kubernetes, and modern engineering practices",
       icon: "Wrench",
-      color: "text-green-500"
+      color: "text-foreground"
     },
     impact: {
       title: "Business Impact",
       description: "Secure, scalable solutions that drive growth and reliability",
       icon: "Rocket",
-      color: "text-purple-500"
+      color: "text-foreground"
     }
   },
 
   skills: {
     Languages: {
       icon: "Code",
-      color: "text-purple-500",
+      color: "text-foreground",
       skills: [
         "JavaScript",
         "TypeScript",
@@ -80,7 +78,7 @@ export const portfolioData = {
     },
     Frontend: {
       icon: "Layers",
-      color: "text-green-500",
+      color: "text-foreground",
       skills: [
         "React.js",
         "Next.js",
@@ -98,7 +96,7 @@ export const portfolioData = {
     },
     Backend: {
       icon: "Code",
-      color: "text-blue-500",
+      color: "text-foreground",
       skills: [
         "Node.js",
         "NestJS",
@@ -114,7 +112,7 @@ export const portfolioData = {
     },
     "AI / Generative AI": {
       icon: "Sparkles",
-      color: "text-pink-500",
+      color: "text-foreground",
       skills: [
         "LLM Integration",
         "Generative AI",
@@ -128,7 +126,7 @@ export const portfolioData = {
     },
     "Databases & ORMs": {
       icon: "Database",
-      color: "text-orange-500",
+      color: "text-foreground",
       skills: [
         "PostgreSQL",
         "MongoDB",
@@ -143,7 +141,7 @@ export const portfolioData = {
     },
     "Authentication & Security": {
       icon: "Shield",
-      color: "text-yellow-500",
+      color: "text-foreground",
       skills: [
         "JWT Authentication",
         "OAuth 2.0",
@@ -155,7 +153,7 @@ export const portfolioData = {
     },
     "Cloud & DevOps": {
       icon: "Wrench",
-      color: "text-red-500",
+      color: "text-foreground",
       skills: [
         "AWS (EC2, S3, SES)",
         "Docker",
@@ -169,7 +167,7 @@ export const portfolioData = {
     },
     "Testing & Observability": {
       icon: "Wrench",
-      color: "text-cyan-500",
+      color: "text-foreground",
       skills: [
         "Jest",
         "Postman",
@@ -182,7 +180,7 @@ export const portfolioData = {
     },
     "Integrations & Tools": {
       icon: "Layers",
-      color: "text-indigo-500",
+      color: "text-foreground",
       skills: [
         "Stripe",
         "Razorpay",
@@ -202,8 +200,8 @@ export const portfolioData = {
 
   about: {
     paragraphs: [
-      'Hi, I\'m Momin Mohasin, an AI & Full Stack Software Engineer with 3+ years of experience building, testing, and deploying scalable production applications using React.js, Next.js, TypeScript, Node.js, NestJS, Express.js, Python, and FastAPI.',
-      'I\'m currently working as a Full Stack Developer at Brilliantech Software Pvt Ltd, where I design secure RESTful and GraphQL APIs, scalable backend architectures, and cloud deployments across AWS, Docker, and Kubernetes. I also have hands-on experience building AI/LLM-powered applications, integrating Python-based AI services with Node.js backends using RAG, LangChain, embeddings, and vector search.',
+      'Hi, I\'m Momin Mohasin, an Senior Software Engineer with 4.5+ years of experience building, testing, and deploying scalable production applications using React.js, Next.js, TypeScript, Node.js, NestJS, Express.js, Python, and FastAPI.',
+      'I\'m currently working as a Senior Software Engineer at Brilliantech Software Pvt Ltd, where I design secure RESTful and GraphQL APIs, scalable backend architectures, and cloud deployments across AWS, Docker, and Kubernetes. I also have hands-on experience building AI/LLM-powered applications, integrating Python-based AI services with Node.js backends using RAG, LangChain, embeddings, and vector search.',
       'Beyond coding, I\'m a tech enthusiast who enjoys experimenting with new stacks, from real-time chat systems to AI-powered tooling, with a strong focus on maintainability, security, and reliable software delivery.',
     ]
   },
@@ -212,17 +210,19 @@ export const portfolioData = {
     {
       company: "Brilliantech Software Pvt Ltd",
       logo: "/bt.png",
-      role: "Full Stack Developer",
-      period: "Jun 2025 - Present",
-      startDate: "2025-06-01",
+      role: "Senior Software Engineer",
+      period: "Jul 2025 - Present",
+      startDate: "2025-07-01",
       location: "Pune, Maharashtra, India",
       techs: [
         "React.js",
         "Next.js",
+        "Angular",
         "TypeScript",
         "Node.js",
         "NestJS",
         "Express.js",
+        "FastAPI",
         "PostgreSQL",
         "MongoDB",
         "Redis",
@@ -231,8 +231,9 @@ export const portfolioData = {
         "AWS",
       ],
       description:
-        "Designing and developing scalable production web applications with secure RESTful and GraphQL APIs, modular backend architectures, and optimized PostgreSQL/MongoDB data models. Integrating third-party services (Stripe, Razorpay, Twilio, SendGrid), containerizing services with Docker and Kubernetes, and maintaining CI/CD pipelines, automated testing, and production observability.",
+        "Leading end-to-end engineering initiatives, owning the architecture, development, and deployment of scalable full-stack applications with secure RESTful and GraphQL APIs, modular backend architectures, and optimized PostgreSQL/MongoDB data models. Integrating third-party services (Stripe, Razorpay, Twilio, SendGrid), containerizing services with Docker and Kubernetes, and maintaining CI/CD pipelines, automated testing, and production observability.",
       highlights: [
+        "Leading end-to-end engineering initiatives, from architecture through development and deployment.",
         "Built modern Next.js applications using App Router, SSR, Server Components, and performance optimization techniques.",
         "Designed secure RESTful and GraphQL APIs with authentication, RBAC, request validation, and optimized database access.",
         "Optimized PostgreSQL and MongoDB data models with TypeORM/Prisma and Redis caching to reduce database load.",
@@ -243,7 +244,7 @@ export const portfolioData = {
     {
       company: "TECHONSY Software Pvt Ltd",
       logo: "/ts.png",
-      role: "Software Developer",
+      role: "Software Engineer",
       period: "Jan 2024 - Jun 2025",
       startDate: "2024-01-01",
       endDate: "2025-06-01",
@@ -258,16 +259,44 @@ export const portfolioData = {
         "Participated in Agile sprints, daily stand-ups, and code reviews.",
       ],
     },
+    {
+      company: "MarkGenic Software",
+      logo: "/mg.jpg",
+      role: "Software Engineer",
+      period: "Jul 2023 - Dec 2024",
+      startDate: "2023-07-01",
+      endDate: "2024-12-01",
+      location: "Pune, Maharashtra, India",
+      techs: ["Angular", "TypeScript", "MEAN Stack", "REST APIs"],
+      description:
+        "Worked on full-stack web applications using the MEAN stack, building Angular and TypeScript front ends, integrating REST APIs, and delivering responsive UI/UX.",
+      highlights: [
+        "Built Angular and TypeScript front-end modules for full-stack MEAN stack applications.",
+        "Developed and integrated RESTful APIs, focusing on performance and scalability.",
+        "Implemented mobile-friendly UI/UX and responsive design across devices.",
+        "Participated in Agile sprints, daily stand-ups, and code reviews.",
+      ],
+    },
   ],
 
   projects: [
+    {
+      name: "RupeeFlow",
+      description: "A privacy-first personal finance PWA to plan monthly income, track transactions and budgets, and view spending reports, with all data stored locally on the user's device.",
+      datePublished: "2026-12-10",
+      image: "https://rupees-flow.vercel.app/icons/icon-512.png",
+      keywords: ["personal finance", "budget tracker", "expense tracker", "PWA", "local-first", "Next.js", "IndexedDB"],
+      url: "https://momin-mohasin.me/projects#rupeeflow",
+      category: "FinanceApplication",
+      technologies: ["Next.js", "React.js", "TypeScript", "IndexedDB", "PWA", "Service Workers", "Zod"]
+    },
     {
       name: "Vendor Verification & Fraud Detection Platform",
       description: "A secure vendor verification and fraud detection platform that enables users to register, verify identity, and connect with trusted entities to securely share sensitive financial data such as banking details.",
       datePublished: "2024-06-15",
       image: "/projects/vendor-verification.png",
       keywords: ["vendor verification", "fraud detection", "security", "Next.js", "NestJS", "PostgreSQL"],
-      url: "https://momin-mohasin.me/projects#vendor-verification",
+      url: "https://momin-mohasin.me/projects#vendor-verification-fraud-detection-platform",
       category: "SoftwareApplication",
       technologies: ["Next.js", "NestJS", "Node.js", "PostgreSQL", "TypeORM", "Tailwind CSS", "WebSockets", "REST APIs", "AWS EC2", "AWS RDS", "AWS S3"]
     },
@@ -277,7 +306,7 @@ export const portfolioData = {
       datePublished: "2024-04-20",
       image: "/projects/ad-monetization.png",
       keywords: ["ad monetization", "advertising platform", "React", "Node.js", "real-time updates"],
-      url: "https://momin-mohasin.me/projects#ad-monetization",
+      url: "https://momin-mohasin.me/projects#ad-monetization-platform",
       category: "SoftwareApplication",
       technologies: ["React.js", "Node.js", "Express.js", "PostgreSQL", "Sequelize", "Tailwind CSS", "Server-Sent Events", "REST APIs"]
     },
@@ -377,7 +406,7 @@ export const portfolioData = {
       datePublished: "2023-09-14",
       image: "/projects/note-app.png",
       keywords: ["note-taking", "Flask", "Python", "CRUD", "web application"],
-      url: "https://momin-mohasin.me/projects#note-app",
+      url: "https://momin-mohasin.me/projects#note-app-python",
       category: "SoftwareApplication",
       technologies: ["Python", "Flask", "JavaScript", "SQLite", "HTML", "CSS", "TailwindCSS"]
     },
@@ -397,7 +426,7 @@ export const portfolioData = {
       datePublished: "2023-07-10",
       image: "/projects/mbook.png",
       keywords: ["audiobook", "Android app", "media player", "Java"],
-      url: "https://momin-mohasin.me/projects#mbook",
+      url: "https://momin-mohasin.me/projects#mbook-audiobook-app",
       category: "MobileApplication",
       technologies: ["Android", "Java", "Firebase"]
     },
@@ -407,7 +436,7 @@ export const portfolioData = {
       datePublished: "2023-06-18",
       image: "/projects/mtask.png",
       keywords: ["task management", "Django", "collaboration", "team management"],
-      url: "https://momin-mohasin.me/projects#mtask",
+      url: "https://momin-mohasin.me/projects#mtask-task-management-system",
       category: "SoftwareApplication",
       technologies: ["Django", "SQLite", "Bootstrap", "HTML", "CSS", "JavaScript", "Django Rest Framework"]
     },

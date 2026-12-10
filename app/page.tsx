@@ -30,9 +30,9 @@ const FAQSection = dynamic(() => import("@/components/FAQSection").then(mod => (
 
 
 export const metadata: Metadata = {
-  title: "Momin Mohasin - AI & Full Stack Software Engineer",
+  title: "Momin Mohasin - Senior Software Engineer",
   description:
-    "AI & Full Stack Software Engineer from Pune, India with hands-on experience in React, Next.js, NestJS, FastAPI, Django, LLM integration (RAG, LangChain), and real-world backend systems.",
+    "Senior Software Engineer from Pune, India with hands-on experience in React, Next.js, NestJS, FastAPI, Django, LLM integration (RAG, LangChain), and real-world backend systems.",
   alternates: { 
     canonical: "https://momin-mohasin.me",
     languages: {
@@ -56,7 +56,7 @@ export default function Home() {
     <main className="w-full scroll-smooth">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center" id="hero" aria-label="Hero section">
-        <h1 className="sr-only">Hi, I'm Momin Mohasin, AI & Full-Stack Software Engineer</h1>
+        <h1 className="sr-only">Momin Mohasin — Senior Software Engineer</h1>
         <Hero experienceValue={experienceValue} />
       </section>
 
@@ -64,11 +64,11 @@ export default function Home() {
       <section className="relative py-20 md:py-28 lg:py-32 overflow-hidden border-t border-border/60" id="overview" aria-labelledby="overview-heading">
         <div className="relative mx-auto max-w-7xl px-4 md:px-6">
           <div className="text-center mb-14 md:mb-20 max-w-3xl mx-auto">
-            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-widest uppercase text-muted-foreground bg-muted/50 rounded-full border border-border/70">
+            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-widest uppercase text-muted-foreground bg-muted/50 rounded-full border border-primary/15 shadow-[0_0_30px_-22px_var(--primary)]">
               <User className="w-3.5 h-3.5 mr-1.5 shrink-0 text-primary" />
               Professional Overview
             </div>
-            <h2 id="overview-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight tracking-tight">
+            <h2 id="overview-heading" className="font-display text-balance text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-[1.05] tracking-[-0.03em]">
               Combining <span className="text-primary">Expertise</span> with Results
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -85,11 +85,11 @@ export default function Home() {
       <section className="relative py-20 md:py-28 lg:py-32 overflow-hidden border-t border-border/60 bg-muted/20" id="skills" aria-labelledby="skills-heading">
         <div className="relative mx-auto max-w-7xl px-4 md:px-6">
           <div className="text-center mb-14 md:mb-20 max-w-3xl mx-auto">
-            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-widest uppercase text-muted-foreground bg-muted/50 rounded-full border border-border/70">
+            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-widest uppercase text-muted-foreground bg-muted/50 rounded-full border border-primary/15 shadow-[0_0_30px_-22px_var(--primary)]">
               <Code className="w-3.5 h-3.5 mr-1.5 shrink-0 text-primary" />
               Technical Expertise
             </div>
-            <h2 id="skills-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight tracking-tight">
+            <h2 id="skills-heading" className="font-display text-balance text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-[1.05] tracking-[-0.03em]">
               Modern <span className="text-primary">Technology Stack</span>
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
@@ -104,11 +104,11 @@ export default function Home() {
       <section className="relative py-20 md:py-28 lg:py-32 overflow-hidden border-t border-border/60" id="services" aria-labelledby="services-heading">
         <div className="relative mx-auto max-w-7xl px-4 md:px-6">
           <div className="text-center mb-14 md:mb-20 max-w-3xl mx-auto">
-            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-widest uppercase text-muted-foreground bg-muted/50 rounded-full border border-border/70">
+            <div className="inline-flex items-center px-3.5 py-1.5 mb-6 text-xs font-mono font-medium tracking-widest uppercase text-muted-foreground bg-muted/50 rounded-full border border-primary/15 shadow-[0_0_30px_-22px_var(--primary)]">
               <Settings className="w-3.5 h-3.5 mr-1.5 shrink-0 text-primary" />
               Service Expertise
             </div>
-            <h2 id="services-heading" className="text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-tight tracking-tight">
+            <h2 id="services-heading" className="font-display text-balance text-3xl md:text-4xl lg:text-5xl font-bold mb-5 leading-[1.05] tracking-[-0.03em]">
               Transforming <span className="text-primary">Ideas</span> into Reality
             </h2>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
