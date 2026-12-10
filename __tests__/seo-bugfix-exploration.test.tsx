@@ -8,8 +8,6 @@
  * Property 1: Bug Condition - Complete SEO Implementation
  */
 
-import { render, screen } from '@testing-library/react';
-import { JSDOM } from 'jsdom';
 import fs from 'fs';
 import path from 'path';
 import { generateProjectSchema } from '@/lib/seo-utils';
@@ -210,11 +208,14 @@ describe('SEO Optimization Bugfix - Bug Condition Exploration', () => {
     });
 
     it('should have alt text on all project images', () => {
-      const projectsClientPath = path.join(process.cwd(), 'app/projects/ProjectsClient.tsx');
-      const projectsClientContent = fs.readFileSync(projectsClientPath, 'utf-8');
-      
+      // Company logos moved from the old Experience tab on /projects to the
+      // /experience page, so check both.
+      const sources = ['app/projects/ProjectsClient.tsx', 'components/ExperienceList.tsx']
+        .map((file) => fs.readFileSync(path.join(process.cwd(), file), 'utf-8'))
+        .join('\n');
+
       // Check for alt attributes on images
-      const imageMatches = projectsClientContent.match(/<Image[^>]*>/g) || [];
+      const imageMatches = sources.match(/<Image[^>]*>/g) || [];
       
       // This test FAILS on unfixed code if images lack alt text
       expect(imageMatches.length).toBeGreaterThan(0);

@@ -1,9 +1,9 @@
 import ContactClient from './ContactClient';
 import type { Metadata } from "next";
 
-const CONTACT_TITLE = "Contact - Hire an AI & Full Stack Software Engineer";
+const CONTACT_TITLE = "Contact - Hire an Senior Software Engineer";
 const CONTACT_DESCRIPTION =
-  "Get in touch with Momin Mohasin, an AI & Full Stack Software Engineer from Pune, India, open to full-time roles and freelance opportunities.";
+  "Get in touch with Momin Mohasin, an Senior Software Engineer from Pune, India, open to full-time roles and freelance opportunities.";
 
 export const metadata: Metadata = {
   title: CONTACT_TITLE,
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
         url: "/og-momin.png",
         width: 1200,
         height: 630,
-        alt: "Contact Momin Mohasin - AI & Full Stack Software Engineer",
+        alt: "Contact Momin Mohasin - Senior Software Engineer",
       },
     ],
   },

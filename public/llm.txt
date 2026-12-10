@@ -2,7 +2,7 @@
 
 ## Site Information
 - **Name**: Momin Mohasin Portfolio
-- **Description**: A personal portfolio website showcasing the work, skills, and projects of Momin Mohasin, an AI & Full Stack Software Engineer specializing in modern web technologies and LLM-powered applications.
+- **Description**: A personal portfolio website showcasing the work, skills, and projects of Momin Mohasin, an Senior Software Engineer specializing in modern web technologies and LLM-powered applications.
 - **Purpose**: To provide an overview of professional background, technical expertise, experience, and contact information for potential collaborators, employers, or clients.
 - **Primary Audience**: Recruiters, developers, and tech enthusiasts interested in web development, software engineering, and AI application development.
 - **Language**: English
@@ -13,29 +13,39 @@
 
 ## Personal Information
 - **Name**: Momin Mohasin
-- **Title**: AI & Full Stack Software Engineer
+- **Title**: Senior Software Engineer
 - **Tagline**: Building AI-Powered Full-Stack Applications
-- **Description**: AI & Full Stack Software Engineer with 3+ years of professional experience building, testing, and deploying scalable production applications using React.js, Next.js, TypeScript, Node.js, NestJS, and FastAPI. Hands-on experience building AI/LLM-powered applications and integrating Python-based AI services with Node.js backends, with practical knowledge of RAG, LangChain, LLM APIs, embeddings, and vector search. Currently working at Brilliantech Software Pvt Ltd, passionate about impactful solutions.
+- **Description**: Senior Software Engineer with 4.5+ years of professional experience building, testing, and deploying scalable production applications using React.js, Next.js, TypeScript, Node.js, NestJS, and FastAPI. Hands-on experience building AI/LLM-powered applications and integrating Python-based AI services with Node.js backends, with practical knowledge of RAG, LangChain, LLM APIs, embeddings, and vector search. Currently working at Brilliantech Software Pvt Ltd, passionate about impactful solutions.
 - **Location**: Pune, Maharashtra, India
 
 ## Professional Experience
-- **Current Role**: Full Stack Developer at Brilliantech Software Pvt Ltd (Jun 2025 - Present)
-  - Technologies: React.js, Next.js, TypeScript, Node.js, NestJS, Express.js, PostgreSQL, MongoDB, Redis, Docker, Kubernetes, AWS
-  - Description: Designing and developing scalable production web applications with secure RESTful and GraphQL APIs, modular backend architectures, and optimized PostgreSQL/MongoDB data models. Integrating third-party services (Stripe, Razorpay, Twilio, SendGrid), containerizing services with Docker and Kubernetes, and maintaining CI/CD pipelines, automated testing, and production observability.
+- **Current Role**: Senior Software Engineer at Brilliantech Software Pvt Ltd (Jul 2025 - Present)
+  - Technologies: React.js, Next.js, Angular, TypeScript, Node.js, NestJS, Express.js, FastAPI, PostgreSQL, MongoDB, Redis, Docker, Kubernetes, AWS
+  - Description: Leading end-to-end engineering initiatives, owning the architecture, development, and deployment of scalable full-stack applications with secure RESTful and GraphQL APIs, modular backend architectures, and optimized PostgreSQL/MongoDB data models. Integrating third-party services (Stripe, Razorpay, Twilio, SendGrid), containerizing services with Docker and Kubernetes, and maintaining CI/CD pipelines, automated testing, and production observability.
   - Highlights:
+    - Leading end-to-end engineering initiatives, from architecture through development and deployment.
     - Built modern Next.js applications using App Router, SSR, Server Components, and performance optimization techniques.
     - Designed secure RESTful and GraphQL APIs with authentication, RBAC, request validation, and optimized database access.
     - Optimized PostgreSQL and MongoDB data models with TypeORM/Prisma and Redis caching to reduce database load.
     - Containerized applications with Docker and deployed across AWS, Kubernetes, Vercel, and DigitalOcean.
     - Implemented CI/CD pipelines, automated testing, logging, monitoring, and error tracking for production reliability.
 
-- **Previous Role**: Software Developer at TECHONSY Software Pvt Ltd (Jan 2024 - Jun 2025)
+- **Previous Role**: Software Engineer at TECHONSY Software Pvt Ltd (Jan 2024 - Jun 2025)
   - Technologies: Angular, TypeScript, MEAN Stack, REST APIs
   - Description: Contributed to full-stack development using the MEAN stack. Developed LMS, integrated REST APIs, optimized API rendering, and implemented responsive UI/UX.
   - Highlights:
     - Developed a Learning Management System (LMS) using Angular v19 and TypeScript.
     - Built and integrated RESTful APIs, improving app performance and scalability.
     - Implemented mobile-friendly UI/UX and responsive design.
+    - Participated in Agile sprints, daily stand-ups, and code reviews.
+
+- **Previous Role**: Software Engineer at MarkGenic Software (Jul 2023 - Dec 2024)
+  - Technologies: Angular, TypeScript, MEAN Stack, REST APIs
+  - Description: Worked on full-stack web applications using the MEAN stack, building Angular and TypeScript front ends, integrating REST APIs, and delivering responsive UI/UX.
+  - Highlights:
+    - Built Angular and TypeScript front-end modules for full-stack MEAN stack applications.
+    - Developed and integrated RESTful APIs, focusing on performance and scalability.
+    - Implemented mobile-friendly UI/UX and responsive design across devices.
     - Participated in Agile sprints, daily stand-ups, and code reviews.
 
 ## Skills and Expertise
@@ -67,9 +77,9 @@
 - Stripe, Razorpay, Cashfree, SendGrid, Twilio, Zoom API, Calendly, Strapi CMS, Payload CMS, WebSockets, WebRTC, Firebase, Git & GitHub, Swagger/OpenAPI
 
 ## Statistics
-- Years of Experience: 3+
+- Years of Experience: 4.5+
 - Projects Completed: 18+
-- Companies Worked: 2
+- Companies Worked: 3
 
 ## Site Structure
 The website is organized into the following main sections:
@@ -81,10 +91,14 @@ The website is organized into the following main sections:
 - Statistics and performance metrics
 - Call-to-action for contact
 
+### Experience Page (/experience)
+- Full work history: Brilliantech Software (Senior Software Engineer), TECHONSY Software, and MarkGenic Software
+- Roles, dates, tenure, responsibilities, highlights, and technologies for each position
+
 ### Projects Page (/projects)
-- Showcase of completed projects, including production websites (Canextgen, Everlogic Consulting, BeVerifyd), the Vendor Verification & Fraud Detection Platform, and the Ad Monetization Platform
+- Showcase of completed projects, including production websites (Canextgen, Everlogic Consulting, BeVerifyd), RupeeFlow (a local-first personal finance PWA), the Vendor Verification & Fraud Detection Platform, and the Ad Monetization Platform
 - Descriptions, technologies used, and links to live demos or repositories
-- Interactive project gallery with Experience, Company & Clients, and Personal tabs
+- Company & Clients and Personal tabs (link to a tab with /projects?tab=personal; link to a project with /projects#<project-slug>, e.g. /projects#rupeeflow)
 
 ### Contact Page (/contact)
 - Contact form for inquiries

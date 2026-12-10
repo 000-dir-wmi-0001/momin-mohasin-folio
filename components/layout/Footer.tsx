@@ -30,7 +30,7 @@ const Footer = () => {
 
   const timeStr = now
     ? new Intl.DateTimeFormat(undefined, { hour: "2-digit", minute: "2-digit" }).format(now)
-    : "—";
+    : "--";
 
   const stack = [
     "MernStack",
@@ -43,8 +43,12 @@ const Footer = () => {
   ];
 
   return (
-    <div className="w-full border-t border-border/60 mt-10 bg-muted/20">
-      <footer className="mx-auto w-full max-w-7xl px-4 sm:px-6 py-14 md:py-16">
+    <div className="relative mt-10 w-full overflow-hidden border-t border-border/60 bg-muted/20">
+      <div className="pointer-events-none absolute inset-0">
+        <div className="bg-blueprint mask-fade absolute inset-0 opacity-30" />
+        <div className="absolute left-1/2 top-0 h-40 w-[32rem] -translate-x-1/2 rounded-full bg-primary/[0.06] blur-[90px]" />
+      </div>
+      <footer className="relative mx-auto w-full max-w-7xl px-4 py-14 sm:px-6 md:py-16">
         <motion.div
           variants={container}
           initial="hidden"
@@ -53,13 +57,13 @@ const Footer = () => {
           className="grid grid-cols-1 gap-5 md:grid-cols-3"
         >
           {/* CTA */}
-          <motion.div variants={item} className="rounded-2xl border border-border/60 bg-card p-6 transition-colors duration-300 hover:border-primary/30">
+          <motion.div variants={item} className="group rounded-2xl border border-border/60 bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_24px_70px_-50px_var(--primary)]">
             <div className="flex items-start gap-3">
-              <span className="flex items-center justify-center rounded-lg bg-primary/10 p-2 mt-0.5">
-                <Sparkles className="w-4 h-4 text-primary" />
+              <span className="mt-0.5 flex items-center justify-center rounded-lg border border-primary/20 bg-primary/10 p-2 transition-colors group-hover:bg-primary/15">
+                <Sparkles className="h-4 w-4 text-primary" />
               </span>
               <div>
-                <p className="text-base font-semibold tracking-tight">Let&rsquo;s build something great.</p>
+                <p className="font-display text-base font-semibold tracking-tight">Let&rsquo;s build something great.</p>
                 <p className="text-sm text-muted-foreground mt-1.5 leading-relaxed">
                   I&rsquo;m open to impactful web projects. If you have an idea, I&rsquo;d love to help ship it.
                 </p>
@@ -76,8 +80,8 @@ const Footer = () => {
           </motion.div>
 
           {/* Tech stack chips */}
-          <motion.div variants={item} className="rounded-2xl border border-border/60 bg-card p-6 transition-colors duration-300 hover:border-primary/30">
-            <p className="text-sm font-semibold mb-3.5">Tech I enjoy</p>
+          <motion.div variants={item} className="group rounded-2xl border border-border/60 bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_24px_70px_-50px_var(--primary)]">
+            <p className="font-display text-sm font-semibold mb-3.5">Tech I enjoy</p>
             <div className="flex flex-wrap gap-1.5">
               {stack.map((s) => (
                 <span
@@ -95,13 +99,13 @@ const Footer = () => {
           </motion.div>
 
           {/* Status + Socials + Back to top */}
-          <motion.div variants={item} className="rounded-2xl border border-border/60 bg-card p-6 transition-colors duration-300 hover:border-primary/30">
-            <p className="text-sm font-semibold mb-3.5">Status</p>
+          <motion.div variants={item} className="group rounded-2xl border border-border/60 bg-card p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-[0_24px_70px_-50px_var(--primary)]">
+            <p className="font-display text-sm font-semibold mb-3.5">Status</p>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li className="flex items-center gap-2">
                 <span className="relative flex size-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-75" />
-                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-foreground opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-foreground" />
                 </span>
                 Open to opportunities
               </li>
@@ -148,8 +152,12 @@ const Footer = () => {
         </motion.div>
 
         {/* Bottom line */}
-        <div className="mt-10 pt-6 border-t border-border/60 text-center text-xs text-muted-foreground">
-          © {year} Momin Mohasin — Built with Next.js, Tailwind CSS, and Motion.
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border/60 pt-6 font-mono text-[11px] text-muted-foreground sm:flex-row">
+          <span>© {year} Momin Mohasin</span>
+          <span className="flex items-center gap-2">
+            <span className="size-1 rounded-full bg-primary" />
+            Built with Next.js, Tailwind CSS, and Motion.
+          </span>
         </div>
       </footer>
     </div>

@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/layout/Footer";
 import Header from "@/components/layout/Header";
@@ -47,20 +47,30 @@ const geistMono = Geist_Mono({
   ],
 });
 
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+  display: "swap",
+  preload: true,
+  weight: ["500", "600", "700"],
+  fallback: ["system-ui", "sans-serif"],
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Momin Mohasin - AI & Full Stack Software Engineer",
+    default: "Momin Mohasin - Senior Software Engineer",
     template: "%s | Momin Mohasin",
   },
   description:
-    "Explore Momin Mohasin's portfolio - AI & Full Stack Software Engineer from Pune, India. Expert in React, Next.js, NestJS, FastAPI, Django, LLM integration with RAG and LangChain, and scalable backend systems. View innovative projects and get in touch for collaborations.",
+    "Explore Momin Mohasin's portfolio - Senior Software Engineer from Pune, India. Expert in React, Next.js, NestJS, FastAPI, Django, LLM integration with RAG and LangChain, and scalable backend systems. View innovative projects and get in touch for collaborations.",
 
   keywords: [
   "Momin Mohasin",
-  "AI & Full Stack Software Engineer",
+  "Senior Software Engineer",
   "AI Software Engineer Pune",
   "Full Stack Developer Pune",
-  "Mid-Level Full Stack Developer India",
+  "Senior Software Engineer India",
+  "Senior Software Engineer Pune",
   "Backend-heavy Full Stack Developer",
   "Full Stack Developer with Project Leadership Experience",
   "Next.js & NestJS Full Stack Engineer",
@@ -106,25 +116,25 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: "https://momin-mohasin.me",
-    title: "Momin Mohasin - AI & Full Stack Software Engineer",
+    title: "Momin Mohasin - Senior Software Engineer",
     description:
-      "AI & Full Stack Software Engineer from Pune, India with experience in React, Next.js, NestJS, FastAPI, Django, LLM integration, and real-world backend systems.",
+      "Senior Software Engineer from Pune, India with experience in React, Next.js, NestJS, FastAPI, Django, LLM integration, and real-world backend systems.",
     siteName: "Momin Mohasin Portfolio",
     images: [
       {
         url: "/og-momin.png",
         width: 1200,
         height: 630,
-        alt: "Momin Mohasin - AI & Full Stack Software Engineer",
+        alt: "Momin Mohasin - Senior Software Engineer",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "Momin Mohasin - AI & Full Stack Software Engineer",
+    title: "Momin Mohasin - Senior Software Engineer",
     description:
-      "AI & Full Stack Software Engineer specializing in modern web, backend, and LLM-powered technologies.",
+      "Senior Software Engineer specializing in modern web, backend, and LLM-powered technologies.",
     images: ["/og-momin.png"],
     creator: "@mominmohasin",
   },
@@ -174,7 +184,7 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://va.vercel-scripts.com" />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${spaceGrotesk.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
@@ -182,11 +192,19 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-primary-foreground focus:shadow-lg"
+          >
+            Skip to content
+          </a>
           <MotionConfig reducedMotion="user">
             <ErrorBoundary>
               <PerformanceMonitor />
               <Header />
-              {children}
+              <div id="main-content" tabIndex={-1}>
+                {children}
+              </div>
               <Footer />
               <SpeedInsights />
             </ErrorBoundary>
@@ -217,8 +235,8 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "Person",
               "name": "Momin Mohasin",
-              "jobTitle": "AI & Full Stack Software Engineer",
-              "description": "AI & Full Stack Software Engineer from Pune, India specializing in React, Next.js, NestJS, FastAPI, Django, LLM integration (RAG, LangChain), and scalable backend development.",
+              "jobTitle": "Senior Software Engineer",
+              "description": "Senior Software Engineer from Pune, India specializing in React, Next.js, NestJS, FastAPI, Django, LLM integration (RAG, LangChain), and scalable backend development.",
               "url": "https://momin-mohasin.me",
               "email": "momindy321@gmail.com",
               "telephone": "+91 7249826872",
@@ -301,7 +319,7 @@ export default function RootLayout({
               "employee": {
                 "@type": "Person",
                 "name": "Momin Mohasin",
-                "jobTitle": "Full Stack Developer"
+                "jobTitle": "Senior Software Engineer"
               },
               "address": {
                 "@type": "PostalAddress",
@@ -335,7 +353,7 @@ export default function RootLayout({
               "@type": "WebSite",
               "name": "Momin Mohasin Portfolio",
               "url": "https://momin-mohasin.me",
-              "description": "Portfolio of Momin Mohasin, an AI & Full Stack Software Engineer specializing in modern web technologies and LLM-powered applications.",
+              "description": "Portfolio of Momin Mohasin, an Senior Software Engineer specializing in modern web technologies and LLM-powered applications.",
               "author": {
                 "@type": "Person",
                 "name": "Momin Mohasin"

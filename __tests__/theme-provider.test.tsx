@@ -1,9 +1,12 @@
+import type { PropsWithChildren } from 'react'
 import { render, screen } from '@testing-library/react'
 import { ThemeProvider } from '../components/theme-provider'
 
 // Mock next-themes to avoid matchMedia issues
 jest.mock('next-themes', () => ({
-  ThemeProvider: ({ children, ...props }) => <div {...props}>{children}</div>,
+  ThemeProvider: ({ children, ...props }: PropsWithChildren<Record<string, unknown>>) => (
+    <div {...props}>{children}</div>
+  ),
 }))
 
 describe('ThemeProvider', () => {

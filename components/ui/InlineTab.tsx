@@ -1,5 +1,6 @@
 "use client";
 import React from "react";
+import { motion } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -37,17 +38,25 @@ export function InlineTabs<T extends string>({
           return (
             <Button
               key={tab.value}
-              variant={isActive ? "default" : "ghost"}
+              variant="ghost"
               size="sm"
               onClick={() => onChange(tab.value)}
+              aria-pressed={isActive}
               className={cn(
-                "w-full md:w-auto rounded-full transition-colors duration-200",
+                "relative w-full overflow-hidden rounded-full transition-colors duration-200 md:w-auto",
                 isActive
-                  ? "shadow-sm"
-                  : "text-muted-foreground hover:text-foreground hover:bg-transparent"
+                  ? "text-primary-foreground hover:bg-transparent hover:text-primary-foreground"
+                  : "text-muted-foreground hover:bg-transparent hover:text-foreground"
               )}
             >
-              {tab.title}
+              {isActive && (
+                <motion.span
+                  layoutId="inline-tab-indicator"
+                  className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-primary to-primary/85 shadow-[0_8px_24px_-10px_var(--primary)]"
+                  transition={{ type: "spring", stiffness: 420, damping: 34 }}
+                />
+              )}
+              <span className="relative z-10">{tab.title}</span>
             </Button>
           );
         })}

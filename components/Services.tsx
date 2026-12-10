@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion, Variants } from "motion/react";
-import { Code2, Server, BrainCircuit } from "lucide-react";
+import { ArrowUpRight, Code2, Server, BrainCircuit } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
@@ -45,47 +45,58 @@ const Services = () => {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto max-w-4xl px-4 md:px-6"
+        className="mx-auto max-w-5xl px-4 md:px-6"
       >
-        <motion.h3
+        <motion.div
           variants={item}
-          className="text-sm font-semibold uppercase tracking-wide text-muted-foreground text-center mb-8"
+          className="mb-8 flex items-center justify-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em] text-muted-foreground"
         >
-          Services
-        </motion.h3>
+          <span className="h-px w-8 bg-gradient-to-r from-transparent to-primary/60" />
+          What I do
+          <span className="h-px w-8 bg-gradient-to-l from-transparent to-primary/60" />
+        </motion.div>
 
-        <div className="rounded-2xl border border-border/60 bg-card divide-y divide-border/60 overflow-hidden">
-          {services.map(({ title, desc, Icon }, i) => (
-            <motion.div
-              key={title}
-              variants={item}
-              className="group flex flex-col sm:flex-row sm:items-center gap-4 p-6 md:p-7 transition-colors duration-300 hover:bg-muted/30"
-            >
-              <span className="text-xs font-mono text-muted-foreground/70 tracking-widest shrink-0 sm:w-8">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-
-              <span className="rounded-lg bg-muted/60 p-2.5 shrink-0 transition-colors duration-300 group-hover:bg-primary/10">
-                <Icon className="w-5 h-5 text-primary" />
-              </span>
-
-              <div className="flex-1">
-                <h3 className="text-base font-semibold">{title}</h3>
-                <p className="mt-1 text-sm text-muted-foreground leading-relaxed">
-                  {desc}
-                </p>
-              </div>
-
-              <Button
-                asChild
-                size="sm"
-                variant="ghost"
-                className="shrink-0 text-muted-foreground hover:text-primary sm:opacity-0 sm:group-hover:opacity-100 transition-opacity duration-300"
+        <div className="overflow-hidden rounded-3xl border border-border/60 bg-card shadow-[0_30px_90px_-70px_var(--primary)]">
+          <div className="divide-y divide-border/60">
+            {services.map(({ title, desc, Icon }, i) => (
+              <motion.div
+                key={title}
+                variants={item}
+                className="group relative flex flex-col gap-4 p-6 transition-colors duration-300 hover:bg-primary/[0.03] sm:flex-row sm:items-center md:p-7"
               >
-                <Link href="/contact">Work with me →</Link>
-              </Button>
-            </motion.div>
-          ))}
+                <span className="pointer-events-none absolute inset-y-0 left-0 w-px bg-gradient-to-b from-transparent via-primary to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
+                <span className="shrink-0 font-mono text-xs tracking-widest text-muted-foreground/70 transition-colors group-hover:text-primary sm:w-8">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <span className="shrink-0 rounded-xl border border-border/70 bg-muted/50 p-2.5 transition-all duration-300 group-hover:border-primary/30 group-hover:bg-primary/10">
+                  <Icon className="h-5 w-5 text-primary" />
+                </span>
+
+                <div className="flex-1">
+                  <h3 className="font-display text-base font-semibold transition-colors group-hover:text-primary">
+                    {title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    {desc}
+                  </p>
+                </div>
+
+                <Button
+                  asChild
+                  size="sm"
+                  variant="ghost"
+                  className="shrink-0 gap-1.5 text-muted-foreground transition-all duration-300 hover:text-primary sm:translate-x-2 sm:opacity-0 sm:group-hover:translate-x-0 sm:group-hover:opacity-100"
+                >
+                  <Link href="/contact">
+                    Work with me
+                    <ArrowUpRight className="size-4" />
+                  </Link>
+                </Button>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </motion.div>
     </section>
